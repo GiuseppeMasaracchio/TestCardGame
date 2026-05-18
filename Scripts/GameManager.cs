@@ -1,0 +1,130 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+
+public partial class GameManager : Node
+{
+	public static GameManager Instance;
+
+	public enum cardState
+	{
+		inDeck,
+		inHand,
+		onBoard,
+		removed
+	};
+	
+	private Card[] _playerDeck = new Card[16];
+	private Card[] _playerHand = new Card[5];
+	private Card[] _playerSlots = new Card[5];
+	
+	private Card[] _opponentDeck = new Card[16];
+	private Card[] _opponentHand = new Card[5];
+	private Card[] _opponentSlots = new Card[5];
+	
+	private bool isDragging = false;
+	private bool isOnSlot = false;
+
+	private Card _currentSelectedCard;
+	
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready()
+	{
+		Instance = this;
+	}
+
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
+	{
+		if(_currentSelectedCard == null) return;
+		
+		if (Input.IsActionPressed("LeftClick"))
+			DragCard();
+		
+		
+		if (
+			Input.IsActionJustReleased("LeftClick") ||
+		    (Input.IsActionJustPressed("LeftClick") && Input.IsActionPressed("RightClick"))
+			)
+			DropCard();
+	}
+
+	private void DropCard()
+	{
+		isDragging = false;
+
+		// if (isOnSlot)
+		// {
+		// 	_currentSelectedCard.TopLevel = false;
+		// 	_currentSelectedCard.state = cardState.onBoard;
+		// }
+		// else _currentSelectedCard.TopLevel = true;
+
+		_currentSelectedCard.TopLevel = false;
+		
+		_currentSelectedCard.Drop();
+		
+		_currentSelectedCard = null;
+	}
+	
+	private void DragCard()
+	{
+		isDragging = true;
+		
+		_currentSelectedCard.SetScale(Vector2.One);
+		_currentSelectedCard.TopLevel = true;
+		_currentSelectedCard.GetDragged();
+	}
+	public void SelectCard(Card sel)
+	{
+		if (_currentSelectedCard == sel) return;
+		
+		_currentSelectedCard?.SetScale(Vector2.One);
+		_currentSelectedCard = sel;
+	}
+
+	public void SelectSlot(Card slot)
+	{
+		if (slot.IsInGroup("Player"))
+		{
+			if (slot.stats != Vector2.Zero) return;
+			slot._background.Modulate = Colors.LightGreen;
+			isOnSlot = true;
+			_currentSelectedCard.lastPosition = slot.Position;
+		}
+		
+	}
+
+	public Card GetCurrentSelectedCard()
+	{
+		return _currentSelectedCard;
+	}
+	
+	public void MouseExit()
+	{
+		if (_currentSelectedCard == null) return;
+		
+		_currentSelectedCard.SetScale(Vector2.One);
+		if(!isDragging) DropCard();
+	}
+
+	public void InitPlayerSlots(Card[] slots)
+	{
+		foreach (Card c in slots)
+		{
+			c._background.Modulate = Colors.LightBlue;
+			c._layout.Visible = false;
+		}
+		_playerSlots = slots;
+	}
+
+	public void InitOpponentSlots(Card[] slots)
+	{
+		foreach (Card c in slots)
+		{
+			c._background.Modulate = Colors.OrangeRed;
+			c._layout.Visible = false;
+		}
+		_opponentSlots = slots;
+	}
+}

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cjjgptpkf08y7"]
+
+[ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_uayq1"]
+[ext_resource type="Script" uid="uid://cr1v1bcenod6o" path="res://Scripts/CreatureSlot.cs" id="1_vkj5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkj5g"]
+size = Vector2(100, 100)
+
+[node name="CreatureSlot" type="Area2D" unique_id=815895148 node_paths=PackedStringArray("_sprite")]
+script = ExtResource("1_vkj5g")
+_sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1872502847]
+modulate = Color(1, 0, 1, 1)
+scale = Vector2(1.3, 1.7999998)
+texture = ExtResource("1_uayq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512299827]
+scale = Vector2(1.3, 1.8)
+shape = SubResource("RectangleShape2D_vkj5g")

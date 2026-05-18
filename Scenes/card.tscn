@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://btmbj76e7lref"]
+
+[ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_0qqmn"]
+[ext_resource type="Script" uid="uid://1orfjk71hvoe" path="res://Scripts/Card.cs" id="1_wf8id"]
+[ext_resource type="Script" uid="uid://dxkhmkd4kv6sx" path="res://Scripts/CardLayout.cs" id="3_bnspj"]
+[ext_resource type="Texture2D" uid="uid://ctg86uu5seg36" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Attack2.png" id="3_eumee"]
+[ext_resource type="Texture2D" uid="uid://71u47snclk87" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Death.png" id="4_bnspj"]
+[ext_resource type="Texture2D" uid="uid://c4kbhtaksrldr" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Idle.png" id="4_e6po8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8id"]
+size = Vector2(100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnspj"]
+atlas = ExtResource("3_eumee")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnv4g"]
+atlas = ExtResource("3_eumee")
+region = Rect2(250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5wvb"]
+atlas = ExtResource("3_eumee")
+region = Rect2(500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm04k"]
+atlas = ExtResource("3_eumee")
+region = Rect2(750, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvxpl"]
+atlas = ExtResource("3_eumee")
+region = Rect2(1000, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf1hq"]
+atlas = ExtResource("3_eumee")
+region = Rect2(1250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj14m"]
+atlas = ExtResource("3_eumee")
+region = Rect2(1500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyy63"]
+atlas = ExtResource("3_eumee")
+region = Rect2(1750, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l01bd"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oc7ju"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ou3vt"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe4jl"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(750, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs831"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(1000, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82j2k"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(1250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wbl7"]
+atlas = ExtResource("4_bnspj")
+region = Rect2(1500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b2om"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsrr6"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lath7"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp72k"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(750, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot2lt"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(1000, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjo3s"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(1250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfh5e"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(1500, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbx8a"]
+atlas = ExtResource("4_e6po8")
+region = Rect2(1750, 0, 250, 250)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l01bd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnspj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnv4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5wvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm04k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvxpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf1hq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj14m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyy63")
+}],
+"loop": true,
+"name": &"Attack",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l01bd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oc7ju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ou3vt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qe4jl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs831")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82j2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wbl7")
+}],
+"loop": true,
+"name": &"Death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b2om")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsrr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lath7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp72k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot2lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjo3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfh5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbx8a")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[node name="Card" type="Area2D" unique_id=274835672 node_paths=PackedStringArray("_background", "_layout")]
+script = ExtResource("1_wf8id")
+_background = NodePath("Background")
+_layout = NodePath("CardLayout")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065445279]
+scale = Vector2(1.3, 1.8)
+shape = SubResource("RectangleShape2D_wf8id")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1904960976]
+modulate = Color(0.003921569, 0, 1, 1)
+scale = Vector2(1.3, 1.7999998)
+texture = ExtResource("1_0qqmn")
+
+[node name="CardLayout" type="Node2D" parent="." unique_id=2075179076 node_paths=PackedStringArray("_allLabels", "_effectsContainer")]
+script = ExtResource("3_bnspj")
+_allLabels = [NodePath("CardName/NameLabel"), NodePath("Foreground/DmgLabel"), NodePath("Foreground/HpLabel")]
+_effectsContainer = NodePath("EffectsContainer")
+
+[node name="CardFace" type="AnimatedSprite2D" parent="CardLayout" unique_id=1526396273]
+position = Vector2(-6.999998, -12)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_l01bd")
+animation = &"Idle"
+autoplay = "Idle"
+frame = 7
+frame_progress = 1.0
+
+[node name="CardName" type="Sprite2D" parent="CardLayout" unique_id=1178228666]
+position = Vector2(0, -75)
+scale = Vector2(1.3, 0.3)
+texture = ExtResource("1_0qqmn")
+
+[node name="NameLabel" type="Label" parent="CardLayout/CardName" unique_id=2117678369]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -99.999985
+offset_bottom = -49.999985
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 2)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 24
+text = "Il pesce"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Foreground" type="Sprite2D" parent="CardLayout" unique_id=192952313]
+position = Vector2(0, 55)
+scale = Vector2(1.3, 0.7)
+texture = ExtResource("1_0qqmn")
+
+[node name="DmgLabel" type="Label" parent="CardLayout/Foreground" unique_id=1478670938]
+offset_left = -50.0
+offset_top = 7.9
+offset_right = -10.0
+offset_bottom = 30.9
+scale = Vector2(0.4860975, 1.825421)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = " 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="HpLabel" type="Label" parent="CardLayout/Foreground" unique_id=1838368321]
+offset_left = 30.48
+offset_top = 7.9
+offset_right = 70.47995
+offset_bottom = 30.9
+scale = Vector2(0.4860975, 1.825421)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = " 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="EffectsContainer" type="GridContainer" parent="CardLayout" unique_id=98040085]
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 90.0

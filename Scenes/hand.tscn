@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cfottg02ue0vi"]
+
+[ext_resource type="PackedScene" uid="uid://btmbj76e7lref" path="res://Scenes/card.tscn" id="1_f6hnx"]
+
+[node name="Hand" type="Node2D" unique_id=2043557160]
+
+[node name="Card1" parent="." unique_id=921576123 instance=ExtResource("1_f6hnx")]
+position = Vector2(-267, 39)
+rotation = -0.34906584
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Card2" parent="." unique_id=324195725 instance=ExtResource("1_f6hnx")]
+position = Vector2(-134, 10)
+rotation = -0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Card3" parent="." unique_id=326349029 instance=ExtResource("1_f6hnx")]
+
+[node name="Card4" parent="." unique_id=364446281 instance=ExtResource("1_f6hnx")]
+position = Vector2(140, 11)
+rotation = 0.17453292
+
+[node name="Card5" parent="." unique_id=1875900768 instance=ExtResource("1_f6hnx")]
+position = Vector2(267, 40)
+rotation = 0.34906584

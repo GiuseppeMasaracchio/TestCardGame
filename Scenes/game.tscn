@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bnxhx8tut1b2a"]
+
+[ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cfottg02ue0vi" path="res://Scenes/hand.tscn" id="2_wrm1d"]
+[ext_resource type="Script" uid="uid://cr1v1bcenod6o" path="res://Scripts/CreatureSlot.cs" id="3_3dryh"]
+[ext_resource type="PackedScene" uid="uid://btmbj76e7lref" path="res://Scenes/card.tscn" id="4_3dryh"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qxrlw"]
+load_path = "res://.godot/imported/WhiteSprite.png-fbf3dcbd69dcaaef19e5ecfa1266939a.ctex"
+
+[node name="Game" type="AspectRatioContainer" unique_id=479943670]
+
+[node name="Board" type="Control" parent="." unique_id=1092616097]
+layout_mode = 2
+
+[node name="Background" type="Sprite2D" parent="Board" unique_id=1361583811]
+position = Vector2(960, 540)
+scale = Vector2(18, 8)
+texture = SubResource("CompressedTexture2D_qxrlw")
+
+[node name="HealthBars" type="Sprite2D" parent="Board" unique_id=2063333549]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(960, 540)
+scale = Vector2(13, 0.5)
+texture = ExtResource("1_ebmjs")
+
+[node name="PlayingMat" type="Control" parent="Board" unique_id=10348708]
+anchors_preset = 0
+
+[node name="PlayerSide" type="Control" parent="Board/PlayingMat" unique_id=21006231 groups=["Player"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Hand" parent="Board/PlayingMat/PlayerSide" unique_id=2043557160 groups=["Player"] instance=ExtResource("2_wrm1d")]
+position = Vector2(960, 944)
+
+[node name="Decks" type="Control" parent="Board/PlayingMat/PlayerSide" unique_id=1999244149 groups=["Player"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CreaturesDeck" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=827834015]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(1776, 830)
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="RemovedDeck(Log)" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=1592642685]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(1746, 658.99994)
+rotation = 1.5707964
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="SacrificesDeck" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=23627412]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(1629, 830)
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="FusionsDeck" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=1025901249]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(144, 830)
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="Slots" type="Control" parent="Board/PlayingMat/PlayerSide" unique_id=1275458614 node_paths=PackedStringArray("_slots") groups=["Player"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_3dryh")
+_slots = [NodePath("Slot1"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5")]
+
+[node name="Slot1" parent="Board/PlayingMat/PlayerSide/Slots" unique_id=274835672 groups=["Player"] instance=ExtResource("4_3dryh")]
+position = Vector2(640, 693)
+isSlot = true
+
+[node name="Slot2" parent="Board/PlayingMat/PlayerSide/Slots" unique_id=2116166596 groups=["Player"] instance=ExtResource("4_3dryh")]
+position = Vector2(792, 693)
+isSlot = true
+
+[node name="Slot3" parent="Board/PlayingMat/PlayerSide/Slots" unique_id=2047871936 groups=["Player"] instance=ExtResource("4_3dryh")]
+position = Vector2(962, 693)
+isSlot = true
+
+[node name="Slot4" parent="Board/PlayingMat/PlayerSide/Slots" unique_id=299314547 groups=["Player"] instance=ExtResource("4_3dryh")]
+position = Vector2(1132, 693)
+isSlot = true
+
+[node name="Slot5" parent="Board/PlayingMat/PlayerSide/Slots" unique_id=313892824 groups=["Player"] instance=ExtResource("4_3dryh")]
+position = Vector2(1284, 693)
+isSlot = true
+
+[node name="ManaBarPlaceholder" type="Panel" parent="Board/PlayingMat/PlayerSide" unique_id=2125896362 groups=["Player"]]
+layout_mode = 0
+offset_left = 113.0
+offset_top = 662.0
+offset_right = 153.0
+offset_bottom = 702.0
+
+[node name="OpponentSide" type="Control" parent="Board/PlayingMat" unique_id=1629206036 groups=["Opponent"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Decks" type="Control" parent="Board/PlayingMat/OpponentSide" unique_id=1087925129 groups=["Opponent"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SacrificesDeck" type="Sprite2D" parent="Board/PlayingMat/OpponentSide/Decks" unique_id=226478820]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(291, 250)
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="CreaturesDeck" type="Sprite2D" parent="Board/PlayingMat/OpponentSide/Decks" unique_id=545597884]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(144, 250)
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="RemovedDeck(Log)" type="Sprite2D" parent="Board/PlayingMat/OpponentSide/Decks" unique_id=448266089]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(172.00012, 426)
+rotation = 1.5707964
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="FusionsDeck" type="Sprite2D" parent="Board/PlayingMat/OpponentSide/Decks" unique_id=1552153623]
+modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+position = Vector2(1776, 250)
+scale = Vector2(1.3, 1.8)
+texture = ExtResource("1_ebmjs")
+
+[node name="Slots" type="Control" parent="Board/PlayingMat/OpponentSide" unique_id=1516129740 node_paths=PackedStringArray("_slots") groups=["Opponent"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_3dryh")
+_slots = [NodePath("Slot1"), NodePath("Slot2"), NodePath("Slot3"), NodePath("Slot4"), NodePath("Slot5")]
+
+[node name="Slot1" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=1164625578 groups=["Opponent"] instance=ExtResource("4_3dryh")]
+position = Vector2(640, 388)
+isSlot = true
+
+[node name="Slot2" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=1274683017 groups=["Opponent"] instance=ExtResource("4_3dryh")]
+position = Vector2(792, 388)
+isSlot = true
+
+[node name="Slot3" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=949798992 groups=["Opponent"] instance=ExtResource("4_3dryh")]
+position = Vector2(962, 388)
+isSlot = true
+
+[node name="Slot4" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=2074377556 groups=["Opponent"] instance=ExtResource("4_3dryh")]
+position = Vector2(1132, 388)
+isSlot = true
+
+[node name="Slot5" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=567912583 groups=["Opponent"] instance=ExtResource("4_3dryh")]
+position = Vector2(1284, 388)
+isSlot = true
+
+[node name="ManaBarPlaceholder" type="Panel" parent="Board/PlayingMat/OpponentSide" unique_id=719272958 groups=["Opponent"]]
+layout_mode = 0
+offset_left = 1757.0
+offset_top = 382.0
+offset_right = 1797.0
+offset_bottom = 422.0
+
+[node name="ScreenConstraints" type="Node2D" parent="." unique_id=416724956]
