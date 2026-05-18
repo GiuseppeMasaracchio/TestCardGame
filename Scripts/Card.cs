@@ -11,14 +11,14 @@ public partial class Card : Area2D
 	
 	public Vector2 stats;
 	public Vector2 lastPosition;
-	public float lastRotationInDegrees;
-	public GameManager.cardState state;
+	[Export] public GameManager.cardState state;
+	public float lastRotation;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		lastPosition = Position;
-		lastRotationInDegrees = Rotation;
+		lastRotation = RotationDegrees;
 		
 		MouseEntered += OnMouseHover;
 		MouseExited += GameManager.Instance.MouseExit;
@@ -65,9 +65,16 @@ public partial class Card : Area2D
 
 	public void Drop()
 	{
+		if (Position == lastPosition) return;
 		Position = lastPosition;
 	}
 
+	public void RotateBack()
+	{
+		if (RotationDegrees == lastRotation) return;
+		RotationDegrees = lastRotation;
+	}
+	
 	public void ShowBack()
 	{
 		_layout.Visible = false;

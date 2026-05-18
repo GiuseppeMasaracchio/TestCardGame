@@ -38,29 +38,35 @@ public partial class GameManager : Node
 	{
 		if(_currentSelectedCard == null) return;
 		
-		if (Input.IsActionPressed("LeftClick"))
-			DragCard();
-		
-		
-		if (
-			Input.IsActionJustReleased("LeftClick") ||
-		    (Input.IsActionJustPressed("LeftClick") && Input.IsActionPressed("RightClick"))
-			)
-			DropCard();
+		if (_currentSelectedCard.state == cardState.inHand)
+		{
+			if (Input.IsActionPressed("LeftClick"))
+				DragCard();
+			
+			
+			if (
+				Input.IsActionJustReleased("LeftClick") ||
+			    (Input.IsActionJustPressed("LeftClick") && Input.IsActionPressed("RightClick"))
+				)
+				DropCard();
+		}
 	}
 
 	private void DropCard()
 	{
 		isDragging = false;
 
-		// if (isOnSlot)
-		// {
-		// 	_currentSelectedCard.TopLevel = false;
-		// 	_currentSelectedCard.state = cardState.onBoard;
-		// }
-		// else _currentSelectedCard.TopLevel = true;
+		if (isOnSlot)
+		{
+			_currentSelectedCard.TopLevel = true;
+			_currentSelectedCard.state = cardState.onBoard;
+		}
+		if(!isOnSlot)
+		{
+			_currentSelectedCard.RotateBack();
+			_currentSelectedCard.TopLevel = false;
+		}
 
-		_currentSelectedCard.TopLevel = false;
 		
 		_currentSelectedCard.Drop();
 		
@@ -72,6 +78,7 @@ public partial class GameManager : Node
 		isDragging = true;
 		
 		_currentSelectedCard.SetScale(Vector2.One);
+		_currentSelectedCard.Rotation = 0;
 		_currentSelectedCard.TopLevel = true;
 		_currentSelectedCard.GetDragged();
 	}
