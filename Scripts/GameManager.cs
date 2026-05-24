@@ -22,10 +22,11 @@ public partial class GameManager : Node
 	private Card[] _opponentHand = new Card[5];
 	private Card[] _opponentSlots = new Card[5];
 	
-	private bool isDragging = false;
-	private bool isOnSlot = false;
+	private bool isCardDragging = false;
+	private bool isCardOnSlot = false;
 
 	private Card _currentSelectedCard;
+	private Card _currentSelectedSlot;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -51,31 +52,50 @@ public partial class GameManager : Node
 				DropCard();
 		}
 	}
+	
+				/* Slots Methods */
 
+	public void SelectSlot(Card slot)
+	{
+		if (slot.IsInGroup("Player"))
+		{
+			if (slot.stats != Vector2.Zero) return;
+			slot._background.Modulate = Colors.LightGreen;
+			isCardOnSlot = true;
+			_currentSelectedSlot = slot;
+		}
+	}
+
+	public void FreeSlot()
+	{
+		if(!isCardOnSlot) _currentSelectedSlot = null;
+	}
+
+				/* Cards Methods */ 
+	
 	private void DropCard()
 	{
-		isDragging = false;
+		isCardDragging = false;
 
-		if (isOnSlot)
+		if (isCardOnSlot)
 		{
 			_currentSelectedCard.TopLevel = true;
 			_currentSelectedCard.state = cardState.onBoard;
+			_currentSelectedCard.ChangePosition(_currentSelectedSlot.GlobalPosition);
 		}
-		if(!isOnSlot)
+		if(!isCardOnSlot)
 		{
 			_currentSelectedCard.RotateBack();
 			_currentSelectedCard.TopLevel = false;
+			_currentSelectedCard.ReturnToStartPosition();
 		}
-
-		
-		_currentSelectedCard.Drop();
-		
 		_currentSelectedCard = null;
+		_currentSelectedSlot = null;
 	}
 	
 	private void DragCard()
 	{
-		isDragging = true;
+		isCardDragging = true;
 		
 		_currentSelectedCard.SetScale(Vector2.One);
 		_currentSelectedCard.Rotation = 0;
@@ -84,23 +104,16 @@ public partial class GameManager : Node
 	}
 	public void SelectCard(Card sel)
 	{
+		//temp
+		if (sel.state != cardState.inHand) return;
+		
 		if (_currentSelectedCard == sel) return;
 		
 		_currentSelectedCard?.SetScale(Vector2.One);
 		_currentSelectedCard = sel;
 	}
 
-	public void SelectSlot(Card slot)
-	{
-		if (slot.IsInGroup("Player"))
-		{
-			if (slot.stats != Vector2.Zero) return;
-			slot._background.Modulate = Colors.LightGreen;
-			isOnSlot = true;
-			_currentSelectedCard.lastPosition = slot.Position;
-		}
-		
-	}
+	
 
 	public Card GetCurrentSelectedCard()
 	{
@@ -112,8 +125,11 @@ public partial class GameManager : Node
 		if (_currentSelectedCard == null) return;
 		
 		_currentSelectedCard.SetScale(Vector2.One);
-		if(!isDragging) DropCard();
+		//if(isCardDragging) DropCard();
 	}
+	
+    
+					 /* Init Methods */
 
 	public void InitPlayerSlots(Card[] slots)
 	{
