@@ -6,6 +6,10 @@ public partial class GameManager : Node
 {
 	public static GameManager Instance;
 
+	[Signal] public delegate void OnLMBReleaseEventHandler();
+
+	[Signal] public delegate void OnLMBPressEventHandler();
+
 	public enum cardState
 	{
 		inDeck,
@@ -16,17 +20,14 @@ public partial class GameManager : Node
 	
 	private Card[] _playerDeck = new Card[16];
 	private Card[] _playerHand = new Card[5];
-	private Card[] _playerSlots = new Card[5];
+	private CreatureSlot[] _playerSlots = new CreatureSlot[5];
 	
 	private Card[] _opponentDeck = new Card[16];
 	private Card[] _opponentHand = new Card[5];
-	private Card[] _opponentSlots = new Card[5];
+	private CreatureSlot[] _opponentSlots = new CreatureSlot[5];
 	
-	private bool isCardDragging = false;
-	private bool isCardOnSlot = false;
-
 	private Card _currentSelectedCard;
-	private Card _currentSelectedSlot;
+	private CreatureSlot _currentSelectedSlot;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -42,8 +43,7 @@ public partial class GameManager : Node
 		if (_currentSelectedCard.state == cardState.inHand)
 		{
 			if (Input.IsActionPressed("LeftClick"))
-				DragCard();
-			
+				EmitSignalOnLMBPress();			
 			
 			if (
 				Input.IsActionJustReleased("LeftClick") ||
@@ -53,37 +53,36 @@ public partial class GameManager : Node
 		}
 	}
 	
-				/* Slots Methods */
+	/* Slots Methods */
 
-	public void SelectSlot(Card slot)
+	public void SelectSlot(CreatureSlot slot)
 	{
 		if (slot.IsInGroup("Player"))
 		{
 			if (slot.stats != Vector2.Zero) return;
 			slot._background.Modulate = Colors.LightGreen;
-			isCardOnSlot = true;
 			_currentSelectedSlot = slot;
 		}
 	}
 
-	public void FreeSlot()
+	public void FreeSelectedSlot()
 	{
-		if(!isCardOnSlot) _currentSelectedSlot = null;
+		_currentSelectedSlot = null;
 	}
 
-				/* Cards Methods */ 
+	/* Cards Methods */ 
 	
 	private void DropCard()
 	{
-		isCardDragging = false;
-
-		if (isCardOnSlot)
+		if (_currentSelectedSlot != null)
 		{
+			if (_currentSelectedSlot == null) return;
+			
 			_currentSelectedCard.TopLevel = true;
 			_currentSelectedCard.state = cardState.onBoard;
 			_currentSelectedCard.ChangePosition(_currentSelectedSlot.GlobalPosition);
 		}
-		if(!isCardOnSlot)
+		if(_currentSelectedSlot == null)
 		{
 			_currentSelectedCard.RotateBack();
 			_currentSelectedCard.TopLevel = false;
@@ -93,15 +92,6 @@ public partial class GameManager : Node
 		_currentSelectedSlot = null;
 	}
 	
-	private void DragCard()
-	{
-		isCardDragging = true;
-		
-		_currentSelectedCard.SetScale(Vector2.One);
-		_currentSelectedCard.Rotation = 0;
-		_currentSelectedCard.TopLevel = true;
-		_currentSelectedCard.GetDragged();
-	}
 	public void SelectCard(Card sel)
 	{
 		//temp
@@ -113,41 +103,24 @@ public partial class GameManager : Node
 		_currentSelectedCard = sel;
 	}
 
-	
+	public void FreeSelectedCard()
+	{
+		_currentSelectedCard = null;
+	}
 
 	public Card GetCurrentSelectedCard()
 	{
 		return _currentSelectedCard;
 	}
 	
-	public void MouseExit()
-	{
-		if (_currentSelectedCard == null) return;
-		
-		_currentSelectedCard.SetScale(Vector2.One);
-		//if(isCardDragging) DropCard();
-	}
-	
-    
-					 /* Init Methods */
 
-	public void InitPlayerSlots(Card[] slots)
-	{
-		foreach (Card c in slots)
-		{
-			c._background.Modulate = Colors.LightBlue;
-			c._layout.Visible = false;
-		}
-		_playerSlots = slots;
-	}
+	 /* Init Methods */
 
-	public void InitOpponentSlots(Card[] slots)
-	{
-		foreach (Card c in slots)
-		{
-			c._background.Modulate = Colors.OrangeRed;
-			c._layout.Visible = false;
-		}
-		_opponentSlots = slots;
-	}
+	 public void AddSlot(CreatureSlot slot)
+	 {
+		 if (slot.IsInGroup("Player"))
+			 _playerSlots[slot.id] = slot;
+		 if (slot.IsInGroup("Opponent"))
+			 _opponentSlots[slot.id] = slot;
+	 }
 }

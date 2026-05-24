@@ -1,19 +1,35 @@
 using Godot;
 using System;
 
-public partial class CreatureSlot : Control
+public partial class CreatureSlot : Area2D
 {
-	[Export] private Card[] _slots;
+	[Export] public int id;
+	[Export] public Sprite2D _background;
+	
+	public Vector2 stats;
+	
 	public override void _Ready()
 	{
-		if(IsInGroup("Player")) GameManager.Instance.InitPlayerSlots(_slots);
-		
-		if(IsInGroup("Opponent")) GameManager.Instance.InitOpponentSlots(_slots);
+		InitSlots();
+		GameManager.Instance.AddSlot(this);
 	}
 
-	public override void _Process(double delta)
-	{ 
-		
+	private void AreaEntered(Node2D other)
+	{
+		GameManager.Instance.SelectSlot(this);
 	}
-	
+
+	private void AreaExited(Node2D other)
+	{
+		GameManager.Instance.FreeSelectedSlot();
+	}
+
+	private void InitSlots()
+	{
+		if(IsInGroup("Player"))
+			_background.Modulate = Colors.LightBlue;
+		if (IsInGroup("Opponent"))
+			_background.Modulate = Colors.OrangeRed;
+
+	}
 }

@@ -7,12 +7,11 @@ public partial class Card : Area2D
 	[Export] private Texture2D _cardBack, _cardFront;
 	[Export] public CardLayout _layout;
 	
-	[Export] private bool isSlot = false;
 	
 	public Vector2 stats;
 	[Export] public GameManager.cardState state;
-	public Vector2 startPosition;
-	public float startRotation;
+	private Vector2 startPosition;
+	private float startRotation;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -21,10 +20,7 @@ public partial class Card : Area2D
 		startRotation = GlobalRotationDegrees;
 		
 		MouseEntered += OnMouseEntered;
-		MouseExited += GameManager.Instance.MouseExit;
-
-		AreaEntered += OnCardEntered;
-		AreaExited += OnCardExited;
+		MouseExited += OnMouseExited;
 	}
 
 	
@@ -34,49 +30,41 @@ public partial class Card : Area2D
 		
 	}
 	
-			/* Slot Methos */
-	
-	
-	private void OnCardEntered(Area2D other)
-	{
-		if(!isSlot) return;
-		if(other is Card c) GameManager.Instance.SelectSlot(this);		
-	}
-
-	private void OnCardExited(Area2D other)
-	{
-		if (!isSlot) return;
-		if (IsInGroup("Player")) _background.Modulate = Colors.LightBlue;
-		if(IsInGroup("Opponent")) _background.Modulate = Colors.OrangeRed;
-		
-		GameManager.Instance.FreeSlot();
-	}
-	
-			/* Card Methods */
 			
 	private void OnMouseEntered()
 	{
-		if (isSlot) return;
+		//temp
+		if (state != GameManager.cardState.inHand) return;
+		
 		if (GameManager.Instance.GetCurrentSelectedCard() != null) return;
 
 		GameManager.Instance.SelectCard(this);
+		GameManager.Instance.OnLMBPress += GetDragged;
+		
 		SetScale(Vector2.One * 1.2f);
 	}
 
 	private void OnMouseExited()
 	{
-		if(GameManager.Instance.GetCurrentSelectedCard() != null) return;
+		if(GameManager.Instance.GetCurrentSelectedCard() == null) return;
+		
+		GameManager.Instance.FreeSelectedCard();
+		GameManager.Instance.OnLMBPress -= GetDragged;
+		
 		SetScale(Vector2.One);
 	}
 	
 	public void GetDragged()
 	{
-		GlobalPosition = GetGlobalMousePosition();
+		SetScale(Vector2.One);
+		GlobalRotation = 0;
+		TopLevel = true;
+		Position = GetGlobalMousePosition();
 	}
 
 	public void ChangePosition(Vector2 newPosition)
 	{
-		GlobalPosition = newPosition;
+		Position = newPosition;
 	}
 
 	public void ReturnToStartPosition()
@@ -86,7 +74,7 @@ public partial class Card : Area2D
 
 	public void RotateBack()
 	{
-		if (RotationDegrees == startRotation) return;
+		if (GlobalRotationDegrees == startRotation) return;
 		GlobalRotationDegrees = startRotation;
 	}
 	

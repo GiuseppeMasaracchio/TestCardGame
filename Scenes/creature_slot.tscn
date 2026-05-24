@@ -6,9 +6,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkj5g"]
 size = Vector2(100, 100)
 
-[node name="CreatureSlot" type="Area2D" unique_id=815895148 node_paths=PackedStringArray("_sprite")]
+[node name="CreatureSlot" type="Area2D" unique_id=815895148 node_paths=PackedStringArray("_slots", "_background")]
 script = ExtResource("1_vkj5g")
-_sprite = NodePath("Sprite2D")
+_slots = []
+_background = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1872502847]
 modulate = Color(1, 0, 1, 1)
