@@ -53,6 +53,7 @@ public partial class GameManager : Node
 		if (_currentSelectedSlot != null)
 		{
 			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
+			_currentSelectedCard.state = cardState.onBoard;
 		}
 		if(_currentSelectedSlot == null)
 		{
@@ -88,6 +89,8 @@ public partial class GameManager : Node
 		_currentSelectedCard = null;
 	}
 
+	
+	//Evita la multiselezione dello script Card
 	public Card GetSelectedCard()
 	{
 		return _currentSelectedCard;
