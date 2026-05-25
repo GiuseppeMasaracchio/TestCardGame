@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://cfottg02ue0vi" path="res://Scenes/hand.tscn" id="2_wrm1d"]
-[ext_resource type="Script" uid="uid://cr1v1bcenod6o" path="res://Scripts/CreatureSlot.cs" id="3_3dryh"]
 [ext_resource type="PackedScene" uid="uid://cjjgptpkf08y7" path="res://Scenes/creature_slot.tscn" id="4_wowpa"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qxrlw"]
@@ -69,7 +68,6 @@ texture = ExtResource("1_ebmjs")
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("3_3dryh")
 
 [node name="CreatureSlot" parent="Board/PlayingMat/PlayerSide/Slots" unique_id=815895148 groups=["Player"] instance=ExtResource("4_wowpa")]
 position = Vector2(640, 693)
@@ -134,7 +132,6 @@ texture = ExtResource("1_ebmjs")
 
 [node name="Slots" type="Control" parent="Board/PlayingMat/OpponentSide" unique_id=796664999 groups=["Opponent"]]
 anchors_preset = 0
-script = ExtResource("3_3dryh")
 
 [node name="CreatureSlot" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=92546476 groups=["Opponent"] instance=ExtResource("4_wowpa")]
 position = Vector2(640, 388)

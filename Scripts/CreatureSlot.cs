@@ -6,24 +6,36 @@ public partial class CreatureSlot : Area2D
 	[Export] public int id;
 	[Export] public Sprite2D _background;
 	
-	public Vector2 stats;
 	
 	public override void _Ready()
 	{
 		InitSlots();
-		GameManager.Instance.AddSlot(this);
+		
+		AreaEntered += OnAreaEntered;
+		AreaExited += OnAreaExited;
 	}
 
-	private void AreaEntered(Node2D other)
+	public override void _Process(double delta)
+	{ 
+		
+	}
+	
+	private void OnAreaEntered(Node2D other)
 	{
+		
+		_background.Modulate = Colors.Blue;
+		
 		GameManager.Instance.SelectSlot(this);
 	}
 
-	private void AreaExited(Node2D other)
+	private void OnAreaExited(Area2D other)
 	{
-		GameManager.Instance.FreeSelectedSlot();
+		GameManager.Instance.UnselectSlot();
+		
+		InitSlots();		
 	}
-
+	
+	
 	private void InitSlots()
 	{
 		if(IsInGroup("Player"))

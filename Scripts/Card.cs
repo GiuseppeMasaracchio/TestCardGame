@@ -8,7 +8,6 @@ public partial class Card : Area2D
 	[Export] public CardLayout _layout;
 	
 	
-	public Vector2 stats;
 	[Export] public GameManager.cardState state;
 	private Vector2 startPosition;
 	private float startRotation;
@@ -19,68 +18,49 @@ public partial class Card : Area2D
 		startPosition = GlobalPosition;
 		startRotation = GlobalRotationDegrees;
 		
+		
 		MouseEntered += OnMouseEntered;
-		MouseExited += OnMouseExited;
+		MouseExited += () => { SetScale(Vector2.One); };
 	}
 
-	
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+
+	public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
 	{
+		if (@event is not InputEventMouseButton mb) return;
 		
+		if(mb.ButtonIndex == MouseButton.Left && mb.Pressed)
+			GameManager.Instance.SelectCard(this);
 	}
-	
-			
+
 	private void OnMouseEntered()
 	{
-		//temp
-		if (state != GameManager.cardState.inHand) return;
-		
-		if (GameManager.Instance.GetCurrentSelectedCard() != null) return;
-
-		GameManager.Instance.SelectCard(this);
-		GameManager.Instance.OnLMBPress += GetDragged;
+		if (GameManager.Instance.GetSelectedCard() != null) return;
 		
 		SetScale(Vector2.One * 1.2f);
 	}
 
 	private void OnMouseExited()
 	{
-		if(GameManager.Instance.GetCurrentSelectedCard() == null) return;
-		
-		GameManager.Instance.FreeSelectedCard();
-		GameManager.Instance.OnLMBPress -= GetDragged;
-		
 		SetScale(Vector2.One);
 	}
-	
+
 	public void GetDragged()
 	{
+		GlobalPosition = GetGlobalMousePosition();
 		SetScale(Vector2.One);
 		GlobalRotation = 0;
-		TopLevel = true;
-		Position = GetGlobalMousePosition();
+
+		ZAsRelative = false;
+		ZIndex = 10;
 	}
 
-	public void ChangePosition(Vector2 newPosition)
+	public void ReturnToPosition()
 	{
-		Position = newPosition;
-	}
-
-	public void ReturnToStartPosition()
-	{
+		SetScale(Vector2.One);
 		GlobalPosition = startPosition;
-	}
-
-	public void RotateBack()
-	{
-		if (GlobalRotationDegrees == startRotation) return;
 		GlobalRotationDegrees = startRotation;
-	}
-	
-	public void ShowBack()
-	{
-		_layout.Visible = false;
-		_background.Texture = _cardBack;
+		
+		ZAsRelative = true;
+		ZIndex = 0;
 	}
 }

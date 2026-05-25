@@ -6,10 +6,6 @@ public partial class GameManager : Node
 {
 	public static GameManager Instance;
 
-	[Signal] public delegate void OnLMBReleaseEventHandler();
-
-	[Signal] public delegate void OnLMBPressEventHandler();
-
 	public enum cardState
 	{
 		inDeck,
@@ -38,89 +34,62 @@ public partial class GameManager : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if(_currentSelectedCard == null) return;
+		if (_currentSelectedCard == null) return;
 		
-		if (_currentSelectedCard.state == cardState.inHand)
+		if(Input.IsActionPressed("LeftClick"))
+			_currentSelectedCard.GetDragged();
+		
+		if (Input.IsActionPressed("LeftClick") && Input.IsActionJustPressed("RightClick")
+		    || Input.IsActionJustReleased("LeftClick"))
 		{
-			if (Input.IsActionPressed("LeftClick"))
-				EmitSignalOnLMBPress();			
-			
-			if (
-				Input.IsActionJustReleased("LeftClick") ||
-			    (Input.IsActionJustPressed("LeftClick") && Input.IsActionPressed("RightClick"))
-				)
-				DropCard();
+			DropCard();
 		}
+	}
+
+	private void DropCard()
+	{
+		if (_currentSelectedCard == null) return;
+
+		if (_currentSelectedSlot != null)
+		{
+			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
+		}
+		if(_currentSelectedSlot == null)
+		{
+			_currentSelectedCard.ReturnToPosition();
+		}
+			
+		UnselectCard();
+		UnselectSlot();
 	}
 	
 	/* Slots Methods */
 
-	public void SelectSlot(CreatureSlot slot)
+	public void SelectSlot(CreatureSlot s)
 	{
-		if (slot.IsInGroup("Player"))
-		{
-			if (slot.stats != Vector2.Zero) return;
-			slot._background.Modulate = Colors.LightGreen;
-			_currentSelectedSlot = slot;
-		}
+		if (_currentSelectedSlot != null || _currentSelectedSlot == s) return;
+		_currentSelectedSlot = s;
 	}
 
-	public void FreeSelectedSlot()
+	public void UnselectSlot()
 	{
 		_currentSelectedSlot = null;
 	}
 
-	/* Cards Methods */ 
-	
-	private void DropCard()
+	/* Cards Methods */
+	public void SelectCard(Card c)
 	{
-		if (_currentSelectedSlot != null)
-		{
-			if (_currentSelectedSlot == null) return;
-			
-			_currentSelectedCard.TopLevel = true;
-			_currentSelectedCard.state = cardState.onBoard;
-			_currentSelectedCard.ChangePosition(_currentSelectedSlot.GlobalPosition);
-		}
-		if(_currentSelectedSlot == null)
-		{
-			_currentSelectedCard.RotateBack();
-			_currentSelectedCard.TopLevel = false;
-			_currentSelectedCard.ReturnToStartPosition();
-		}
-		_currentSelectedCard = null;
-		_currentSelectedSlot = null;
-	}
-	
-	public void SelectCard(Card sel)
-	{
-		//temp
-		if (sel.state != cardState.inHand) return;
-		
-		if (_currentSelectedCard == sel) return;
-		
-		_currentSelectedCard?.SetScale(Vector2.One);
-		_currentSelectedCard = sel;
+		if (_currentSelectedCard != null ||_currentSelectedCard == c ) return;
+		_currentSelectedCard = c;
 	}
 
-	public void FreeSelectedCard()
+	public void UnselectCard()
 	{
 		_currentSelectedCard = null;
 	}
 
-	public Card GetCurrentSelectedCard()
+	public Card GetSelectedCard()
 	{
 		return _currentSelectedCard;
 	}
-	
-
-	 /* Init Methods */
-
-	 public void AddSlot(CreatureSlot slot)
-	 {
-		 if (slot.IsInGroup("Player"))
-			 _playerSlots[slot.id] = slot;
-		 if (slot.IsInGroup("Opponent"))
-			 _opponentSlots[slot.id] = slot;
-	 }
 }
