@@ -7,70 +7,60 @@ public partial class Card : Area2D
 	[Export] private Texture2D _cardBack, _cardFront;
 	[Export] public CardLayout _layout;
 	
-	[Export] private bool isSlot = false;
 	
-	public Vector2 stats;
-	public Vector2 lastPosition;
-	public float lastRotationInDegrees;
-	public GameManager.cardState state;
+	[Export] public GameManager.cardState state;
+	private Vector2 startPosition;
+	private float startRotation;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		lastPosition = Position;
-		lastRotationInDegrees = Rotation;
+		startPosition = GlobalPosition;
+		startRotation = GlobalRotationDegrees;
 		
-		MouseEntered += OnMouseHover;
-		MouseExited += GameManager.Instance.MouseExit;
-
-		AreaEntered += OnCardEntered;
-		AreaExited += OnCardExited;
+		
+		MouseEntered += OnMouseEntered;
+		MouseExited += () => { SetScale(Vector2.One); };
 	}
 
-	
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+
+	public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
 	{
+		if (@event is not InputEventMouseButton mb) return;
 		
+		if(mb.ButtonIndex == MouseButton.Left && mb.Pressed)
+			GameManager.Instance.SelectCard(this);
 	}
-	
-	
-	private void OnMouseHover()
+
+	private void OnMouseEntered()
 	{
-		if (isSlot) return;
-		if (GameManager.Instance.GetCurrentSelectedCard() != null) return;
+		if (GameManager.Instance.GetSelectedCard() != null) return;
 		
-		GameManager.Instance.SelectCard(this);
 		SetScale(Vector2.One * 1.2f);
-		
 	}
 
-	private void OnCardEntered(Area2D other)
+	private void OnMouseExited()
 	{
-		if(!isSlot) return;
-		if(other is Card c) GameManager.Instance.SelectSlot(this);		
+		SetScale(Vector2.One);
 	}
 
-	private void OnCardExited(Area2D other)
-	{
-		if (!isSlot) return;
-		if (IsInGroup("Player")) _background.Modulate = Colors.LightBlue;
-		if(IsInGroup("Opponent")) _background.Modulate = Colors.OrangeRed;
-	}
-	
 	public void GetDragged()
 	{
-		Position = GetGlobalMousePosition();
+		GlobalPosition = GetGlobalMousePosition();
+		SetScale(Vector2.One);
+		GlobalRotation = 0;
+
+		ZAsRelative = false;
+		ZIndex = 10;
 	}
 
-	public void Drop()
+	public void ReturnToPosition()
 	{
-		Position = lastPosition;
-	}
-
-	public void ShowBack()
-	{
-		_layout.Visible = false;
-		_background.Texture = _cardBack;
+		SetScale(Vector2.One);
+		GlobalPosition = startPosition;
+		GlobalRotationDegrees = startRotation;
+		
+		ZAsRelative = true;
+		ZIndex = 0;
 	}
 }

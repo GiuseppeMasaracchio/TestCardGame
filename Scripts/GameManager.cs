@@ -16,16 +16,14 @@ public partial class GameManager : Node
 	
 	private Card[] _playerDeck = new Card[16];
 	private Card[] _playerHand = new Card[5];
-	private Card[] _playerSlots = new Card[5];
+	private CreatureSlot[] _playerSlots = new CreatureSlot[5];
 	
 	private Card[] _opponentDeck = new Card[16];
 	private Card[] _opponentHand = new Card[5];
-	private Card[] _opponentSlots = new Card[5];
+	private CreatureSlot[] _opponentSlots = new CreatureSlot[5];
 	
-	private bool isDragging = false;
-	private bool isOnSlot = false;
-
 	private Card _currentSelectedCard;
+	private CreatureSlot _currentSelectedSlot;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -36,95 +34,65 @@ public partial class GameManager : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if(_currentSelectedCard == null) return;
+		if (_currentSelectedCard == null) return;
 		
-		if (Input.IsActionPressed("LeftClick"))
-			DragCard();
+		if(Input.IsActionPressed("LeftClick"))
+			_currentSelectedCard.GetDragged();
 		
-		
-		if (
-			Input.IsActionJustReleased("LeftClick") ||
-		    (Input.IsActionJustPressed("LeftClick") && Input.IsActionPressed("RightClick"))
-			)
+		if (Input.IsActionPressed("LeftClick") && Input.IsActionJustPressed("RightClick")
+		    || Input.IsActionJustReleased("LeftClick"))
+		{
 			DropCard();
+		}
 	}
 
 	private void DropCard()
 	{
-		isDragging = false;
+		if (_currentSelectedCard == null) return;
 
-		// if (isOnSlot)
-		// {
-		// 	_currentSelectedCard.TopLevel = false;
-		// 	_currentSelectedCard.state = cardState.onBoard;
-		// }
-		// else _currentSelectedCard.TopLevel = true;
+		if (_currentSelectedSlot != null)
+		{
+			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
+			_currentSelectedCard.state = cardState.onBoard;
+		}
+		if(_currentSelectedSlot == null)
+		{
+			_currentSelectedCard.ReturnToPosition();
+		}
+			
+		UnselectCard();
+		UnselectSlot();
+	}
+	
+	/* Slots Methods */
 
-		_currentSelectedCard.TopLevel = false;
-		
-		_currentSelectedCard.Drop();
-		
+	public void SelectSlot(CreatureSlot s)
+	{
+		if (_currentSelectedSlot != null || _currentSelectedSlot == s) return;
+		_currentSelectedSlot = s;
+	}
+
+	public void UnselectSlot()
+	{
+		_currentSelectedSlot = null;
+	}
+
+	/* Cards Methods */
+	public void SelectCard(Card c)
+	{
+		if (_currentSelectedCard != null ||_currentSelectedCard == c ) return;
+		_currentSelectedCard = c;
+	}
+
+	public void UnselectCard()
+	{
 		_currentSelectedCard = null;
 	}
+
 	
-	private void DragCard()
-	{
-		isDragging = true;
-		
-		_currentSelectedCard.SetScale(Vector2.One);
-		_currentSelectedCard.TopLevel = true;
-		_currentSelectedCard.GetDragged();
-	}
-	public void SelectCard(Card sel)
-	{
-		if (_currentSelectedCard == sel) return;
-		
-		_currentSelectedCard?.SetScale(Vector2.One);
-		_currentSelectedCard = sel;
-	}
-
-	public void SelectSlot(Card slot)
-	{
-		if (slot.IsInGroup("Player"))
-		{
-			if (slot.stats != Vector2.Zero) return;
-			slot._background.Modulate = Colors.LightGreen;
-			isOnSlot = true;
-			_currentSelectedCard.lastPosition = slot.Position;
-		}
-		
-	}
-
-	public Card GetCurrentSelectedCard()
+	//Evita la multiselezione dello script Card
+	public Card GetSelectedCard()
 	{
 		return _currentSelectedCard;
-	}
-	
-	public void MouseExit()
-	{
-		if (_currentSelectedCard == null) return;
-		
-		_currentSelectedCard.SetScale(Vector2.One);
-		if(!isDragging) DropCard();
-	}
-
-	public void InitPlayerSlots(Card[] slots)
-	{
-		foreach (Card c in slots)
-		{
-			c._background.Modulate = Colors.LightBlue;
-			c._layout.Visible = false;
-		}
-		_playerSlots = slots;
-	}
-
-	public void InitOpponentSlots(Card[] slots)
-	{
-		foreach (Card c in slots)
-		{
-			c._background.Modulate = Colors.OrangeRed;
-			c._layout.Visible = false;
-		}
-		_opponentSlots = slots;
 	}
 }
