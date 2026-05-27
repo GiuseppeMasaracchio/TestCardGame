@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://btmbj76e7lref"]
 
-[ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_0qqmn"]
+[ext_resource type="Texture2D" uid="uid://bwiffrvrmhoma" path="res://Sprites/WhiteSprite.png" id="1_0qqmn"]
 [ext_resource type="Script" uid="uid://1orfjk71hvoe" path="res://Scripts/Card.cs" id="1_wf8id"]
+[ext_resource type="Texture2D" uid="uid://ysh36pp17c7l" path="res://Sprites/CardBack2_3_80x108.jpg" id="2_xnv4g"]
 [ext_resource type="Script" uid="uid://dxkhmkd4kv6sx" path="res://Scripts/CardLayout.cs" id="3_bnspj"]
 [ext_resource type="Texture2D" uid="uid://ctg86uu5seg36" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Attack2.png" id="3_eumee"]
 [ext_resource type="Texture2D" uid="uid://71u47snclk87" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Death.png" id="4_bnspj"]
@@ -192,6 +193,8 @@ animations = [{
 [node name="Card" type="Area2D" unique_id=274835672 node_paths=PackedStringArray("_background", "_layout")]
 script = ExtResource("1_wf8id")
 _background = NodePath("Background")
+_cardBack = ExtResource("2_xnv4g")
+_cardFront = ExtResource("1_0qqmn")
 _layout = NodePath("CardLayout")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065445279]

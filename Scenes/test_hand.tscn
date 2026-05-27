@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cpvcg442occor"]
+
+[ext_resource type="Script" uid="uid://gn317qpcl2gx" path="res://Scripts/TestHand.cs" id="1_qaqxg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyu8j"]
+size = Vector2(100, 100)
+
+[node name="TestHand" type="Area2D" unique_id=357579659]
+script = ExtResource("1_qaqxg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1864324727]
+scale = Vector2(7.8, 1.8)
+shape = SubResource("RectangleShape2D_pyu8j")

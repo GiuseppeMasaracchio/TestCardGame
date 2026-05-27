@@ -14,13 +14,8 @@ public partial class GameManager : Node
 		removed
 	};
 	
-	private Card[] _playerDeck = new Card[16];
-	private Card[] _playerHand = new Card[5];
-	private CreatureSlot[] _playerSlots = new CreatureSlot[5];
 	
-	private Card[] _opponentDeck = new Card[16];
-	private Card[] _opponentHand = new Card[5];
-	private CreatureSlot[] _opponentSlots = new CreatureSlot[5];
+	
 	
 	private Card _currentSelectedCard;
 	private CreatureSlot _currentSelectedSlot;
@@ -36,7 +31,7 @@ public partial class GameManager : Node
 	{
 		if (_currentSelectedCard == null) return;
 		
-		if(Input.IsActionPressed("LeftClick"))
+		if(Input.IsActionPressed("LeftClick") && _currentSelectedCard.state == cardState.inHand)
 			_currentSelectedCard.GetDragged();
 		
 		if (Input.IsActionPressed("LeftClick") && Input.IsActionJustPressed("RightClick")
@@ -95,4 +90,30 @@ public partial class GameManager : Node
 	{
 		return _currentSelectedCard;
 	}
+	
+	/* Decks Methods*/
+
+	
+
+
+
+
+
+
+
+
+
+
+	
+	/* Hands Methods*/
+
+
+
+
+	
+	/* Gameplay Methods */
+
+	
+
+	
 }

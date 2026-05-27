@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bnxhx8tut1b2a"]
 
-[ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_ebmjs"]
-[ext_resource type="PackedScene" uid="uid://cfottg02ue0vi" path="res://Scenes/hand.tscn" id="2_wrm1d"]
+[ext_resource type="Texture2D" uid="uid://bwiffrvrmhoma" path="res://Sprites/WhiteSprite.png" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cpvcg442occor" path="res://Scenes/test_hand.tscn" id="2_wowpa"]
+[ext_resource type="PackedScene" uid="uid://be6lfbaq7lh8s" path="res://Scenes/deck.tscn" id="3_i6g32"]
 [ext_resource type="PackedScene" uid="uid://cjjgptpkf08y7" path="res://Scenes/creature_slot.tscn" id="4_wowpa"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qxrlw"]
@@ -31,7 +32,8 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Hand" parent="Board/PlayingMat/PlayerSide" unique_id=2043557160 groups=["Player"] instance=ExtResource("2_wrm1d")]
+[node name="TestHand" parent="Board/PlayingMat/PlayerSide" unique_id=357579659 groups=["Player"] instance=ExtResource("2_wowpa")]
+visible = false
 position = Vector2(960, 944)
 
 [node name="Decks" type="Control" parent="Board/PlayingMat/PlayerSide" unique_id=1999244149 groups=["Player"]]
@@ -39,11 +41,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="CreaturesDeck" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=827834015]
-modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+[node name="CreaturesDeck" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=2039712460 node_paths=PackedStringArray("_hand") instance=ExtResource("3_i6g32")]
 position = Vector2(1776, 830)
-scale = Vector2(1.3, 1.8)
-texture = ExtResource("1_ebmjs")
+isCreatureDeck = true
+isSacrificesDeck = false
+isFusionsDeck = false
+isRemovedDeck = false
+_hand = NodePath("../../TestHand")
 
 [node name="RemovedDeck(Log)" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=1592642685]
 modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
@@ -52,11 +56,13 @@ rotation = 1.5707964
 scale = Vector2(1.3, 1.8)
 texture = ExtResource("1_ebmjs")
 
-[node name="SacrificesDeck" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=23627412]
-modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)
+[node name="SacrificesDeck" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=1545055556 node_paths=PackedStringArray("_hand") instance=ExtResource("3_i6g32")]
 position = Vector2(1629, 830)
-scale = Vector2(1.3, 1.8)
-texture = ExtResource("1_ebmjs")
+isCreatureDeck = false
+isSacrificesDeck = true
+isFusionsDeck = false
+isRemovedDeck = false
+_hand = NodePath("../../TestHand")
 
 [node name="FusionsDeck" type="Sprite2D" parent="Board/PlayingMat/PlayerSide/Decks" unique_id=1025901249]
 modulate = Color(0.44291076, 0.44291076, 0.44291073, 1)

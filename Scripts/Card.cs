@@ -63,4 +63,19 @@ public partial class Card : Area2D
 		ZAsRelative = true;
 		ZIndex = 0;
 	}
+
+	public void ShowBack()
+	{
+		_layout.SetVisible(false);
+		_background.Texture = _cardBack;
+	}
+
+	public void ShowFront()
+	{
+		_background.Texture = _cardFront;
+		if (GetParent().IsInGroup("Player")) _background.Modulate = Colors.Blue;
+		if(GetParent().IsInGroup("Opponent")) _background.Modulate = Colors.Red;
+		_background.SetScale(new Vector2(1.3f, 1.8f));
+		_layout.SetVisible(true);
+	}
 }
