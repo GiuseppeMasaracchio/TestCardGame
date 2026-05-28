@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjjgptpkf08y7"]
 
-[ext_resource type="Texture2D" uid="uid://c3oqthxys0qky" path="res://Sprites/WhiteSprite.png" id="1_uayq1"]
+[ext_resource type="Texture2D" uid="uid://bwiffrvrmhoma" path="res://Sprites/WhiteSprite.png" id="1_uayq1"]
 [ext_resource type="Script" uid="uid://cr1v1bcenod6o" path="res://Scripts/CreatureSlot.cs" id="1_vkj5g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkj5g"]

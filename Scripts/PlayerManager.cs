@@ -47,13 +47,22 @@ public partial class PlayerManager : Node
 	{
 		if (_playerDeck == null || _playerDeck.deck.Count <= 0) return;
 
-		_playerHand.AddCard(_playerDeck.DrawCard());
+		Card temp = _playerDeck.DrawCard();
+		
+		temp.SetReturnPosition(_playerHand.GetGlobalPosition());
+		temp.state = GameManager.cardState.canBeSelected;
+		_playerHand.AddCard(temp);
 	}
 	
 	public void DrawFromPlayersSacrificesDeck()
 	{
 		if (_playerSacrificesDeck == null || _playerSacrificesDeck.deck.Count <= 0) return;
-		_playerHand.AddCard(_playerSacrificesDeck.DrawCard());
+		
+		Card temp = _playerSacrificesDeck.DrawCard();
+
+		temp.SetReturnPosition(_playerHand.GetGlobalPosition());
+		temp.state = GameManager.cardState.canBeSelected;
+		_playerHand.AddCard(temp);
 	}
 
 }

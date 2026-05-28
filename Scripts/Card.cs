@@ -9,16 +9,11 @@ public partial class Card : Area2D
 	
 	
 	[Export] public GameManager.cardState state;
-	private Vector2 startPosition;
-	private float startRotation;
+	private Vector2 returnPosition;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		startPosition = GlobalPosition;
-		startRotation = GlobalRotationDegrees;
-		
-		
 		MouseEntered += OnMouseEntered;
 		MouseExited += () => { SetScale(Vector2.One); };
 	}
@@ -54,11 +49,15 @@ public partial class Card : Area2D
 		ZIndex = 10;
 	}
 
+	public void SetReturnPosition(Vector2 position)
+	{
+		returnPosition = position;
+	}
+
 	public void ReturnToPosition()
 	{
 		SetScale(Vector2.One);
-		GlobalPosition = startPosition;
-		GlobalRotationDegrees = startRotation;
+		GlobalPosition = returnPosition;
 		
 		ZAsRelative = true;
 		ZIndex = 0;

@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*uid://4qgwq6b41a6"
 PlayerManager="*uid://cgujcb32qkljo"
-EnemyManager="*uid://vhibxfp4rlhs"
+OpponentManager="*uid://vhibxfp4rlhs"
 
 [display]
 

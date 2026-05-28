@@ -8,14 +8,13 @@ public partial class GameManager : Node
 
 	public enum cardState
 	{
-		inDeck,
-		inHand,
-		onBoard,
-		removed
+		canBeSelected,
+		canBeInspected,
+		canBeActivated
 	};
-	
-	
-	
+
+
+	private bool isPlayerTurn = true;
 	
 	private Card _currentSelectedCard;
 	private CreatureSlot _currentSelectedSlot;
@@ -30,8 +29,9 @@ public partial class GameManager : Node
 	public override void _Process(double delta)
 	{
 		if (_currentSelectedCard == null) return;
+		if (!isPlayerTurn) return;
 		
-		if(Input.IsActionPressed("LeftClick") && _currentSelectedCard.state == cardState.inHand)
+		if(Input.IsActionPressed("LeftClick") && _currentSelectedCard.state == cardState.canBeSelected)
 			_currentSelectedCard.GetDragged();
 		
 		if (Input.IsActionPressed("LeftClick") && Input.IsActionJustPressed("RightClick")
@@ -48,7 +48,7 @@ public partial class GameManager : Node
 		if (_currentSelectedSlot != null)
 		{
 			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
-			_currentSelectedCard.state = cardState.onBoard;
+			_currentSelectedCard.state = cardState.canBeActivated;
 		}
 		if(_currentSelectedSlot == null)
 		{
@@ -90,30 +90,5 @@ public partial class GameManager : Node
 	{
 		return _currentSelectedCard;
 	}
-	
-	/* Decks Methods*/
-
-	
-
-
-
-
-
-
-
-
-
-
-	
-	/* Hands Methods*/
-
-
-
-
-	
-	/* Gameplay Methods */
-
-	
-
 	
 }
