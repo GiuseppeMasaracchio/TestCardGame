@@ -1,0 +1,51 @@
+using Godot;
+using System;
+
+public partial class Healthbar : Control
+{
+	private int idx = 4;
+	private Sprite2D[] _bars = new Sprite2D[9];
+	
+	
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready()
+	{
+		InitBars();
+	}
+
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
+	{
+	}
+
+	private void InitBars()
+	{
+		var spriteArray = GetChildren();
+		if (spriteArray.Count != 9)
+		{
+			GD.Print(spriteArray);
+			return;
+		}
+		for (int i = 0; i < 9; i++)
+		{
+			_bars[i] = spriteArray[i] as Sprite2D;
+		}
+	}
+
+	public void ChangeHp(int dmg)
+	{
+		Color temp = (idx + dmg > 4) ? Colors.Blue : Colors.Red;
+		int start = (idx > idx + dmg) ? idx + dmg : idx;
+		int end = (idx > idx + dmg) ? idx : idx + dmg;
+
+        /* check dell danno da fare su GameManager
+		if (start < 0) start = 0;
+		if(end > _bars.Length - 1) end = _bars.Length - 1;
+		*/
+        
+		for (; start <= end; start++)
+			_bars[start].Modulate = temp;
+		idx += dmg;
+		//if (idx == 0 || idx == _bars.Length - 1) GameOver(); sensore del danno su GameManager
+	}
+}

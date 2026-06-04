@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://chqvs1gthvght"]
+
+[ext_resource type="Texture2D" uid="uid://u4ciyr502q61" path="res://Sprites/spicchio.png" id="1_rpekm"]
+
+[node name="ManaBar" type="Control" unique_id=729754859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bars" type="Control" parent="." unique_id=1531277712]
+anchors_preset = 0
+offset_left = 2.5
+offset_right = 42.5
+offset_bottom = 40.0
+
+[node name="Sprite2D5" type="Sprite2D" parent="Bars" unique_id=1919512750]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(65, 29)
+rotation = 1.2566371
+scale = Vector2(0.465, 0.465)
+texture = ExtResource("1_rpekm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bars" unique_id=899997149]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(0, 75)
+rotation = 2.5132742
+scale = Vector2(0.465, 0.465)
+texture = ExtResource("1_rpekm")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Bars" unique_id=1549727368]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(-65, 28)
+rotation = 3.7699113
+scale = Vector2(0.465, 0.465)
+texture = ExtResource("1_rpekm")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Bars" unique_id=210913337]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(-40, -46.81)
+rotation = 5.0265484
+scale = Vector2(0.465, 0.465)
+texture = ExtResource("1_rpekm")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Bars" unique_id=1809545430]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(40.865, -47.28)
+rotation = 6.2831855
+scale = Vector2(0.465, 0.465)
+texture = ExtResource("1_rpekm")
+
+[node name="Label" type="Label" parent="." unique_id=495558736]
+layout_mode = 0
+offset_left = -30.0
+offset_top = -80.0
+offset_right = 39.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_font_sizes/font_size = 120
+text = "5"
