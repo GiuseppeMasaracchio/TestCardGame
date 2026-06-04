@@ -7,10 +7,15 @@ public partial class TestHand : Area2D
 	private List<Card> hand = new List<Card>();
 	[Export] private float offset = 145f;
 
+	[Export] private PlayerManager _pManager;
+	[Export] private OpponentManager _oManager;
+
 	public override void _Ready()
 	{
-		if(GetParent().IsInGroup("Player")) PlayerManager.Instance.SetPlayerHand(this);
-		if(GetParent().IsInGroup("Opponent")) OpponentManager.Instance.SetOpponentHand(this);
+		_pManager?.SetPlayerHand(this);
+		_oManager?.SetOpponentHand(this);
+		//if(GetParent().IsInGroup("Player")) PlayerManager.Instance.SetPlayerHand(this);
+		//if(GetParent().IsInGroup("Opponent")) OpponentManager.Instance.SetOpponentHand(this);
 	}
 	
 	private void ResizeHand()

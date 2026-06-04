@@ -3,20 +3,20 @@ using System;
 
 public partial class OpponentManager : Node
 {
-	public static OpponentManager Instance;
+	//public static OpponentManager Instance;
 	
 	private Deck _opponentDeck;
 	private Deck _opponentSacrificesDeck;
 	private Deck _opponentRemovedDeck;
 	private Deck _opponentFusionsDeck;
 	private TestHand _opponentHand;
-	private CreatureSlot[] _opponentSlots = new CreatureSlot[5];
+	public CreatureSlot[] _opponentSlots = new CreatureSlot[5];
 
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		Instance = this;
+		//Instance = this;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

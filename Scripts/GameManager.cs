@@ -13,9 +13,13 @@ public partial class GameManager : Node
 		canBeActivated
 	};
 
+	private PlayerManager _pManager;
+	private OpponentManager _oManager;
+
 
 	private bool isPlayerTurn = true;
-	
+
+	private Healthbar _healthbar;
 	private Card _currentSelectedCard;
 	private CreatureSlot _currentSelectedSlot;
 	
@@ -41,22 +45,18 @@ public partial class GameManager : Node
 		}
 	}
 
-	private void DropCard()
+	private void EndTurn()
 	{
-		if (_currentSelectedCard == null) return;
-
-		if (_currentSelectedSlot != null)
+		for (int i = 0; i <= _pManager._playerSlots.Length; i++)
 		{
-			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
-			_currentSelectedCard.state = cardState.canBeActivated;
-		}
-		if(_currentSelectedSlot == null)
-		{
-			_currentSelectedCard.ReturnToPosition();
-		}
 			
-		UnselectCard();
-		UnselectSlot();
+		}
+	}
+
+
+	public void InitHealthbar(Healthbar hb)
+	{
+		_healthbar = hb;
 	}
 	
 	/* Slots Methods */
@@ -78,6 +78,23 @@ public partial class GameManager : Node
 		if (_currentSelectedCard != null ||_currentSelectedCard == c ) return;
 		_currentSelectedCard = c;
 	}
+	private void DropCard()
+	{
+		if (_currentSelectedCard == null) return;
+
+		if (_currentSelectedSlot != null)
+		{
+			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
+			_currentSelectedCard.state = cardState.canBeActivated;
+		}
+		if(_currentSelectedSlot == null)
+		{
+			_currentSelectedCard.ReturnToPosition();
+		}
+			
+		UnselectCard();
+		UnselectSlot();
+	}
 
 	public void UnselectCard()
 	{
@@ -89,6 +106,17 @@ public partial class GameManager : Node
 	public Card GetSelectedCard()
 	{
 		return _currentSelectedCard;
+	}
+	
+	//Managers Methods
+	public void SetPlayerManager(PlayerManager pManager)
+	{
+		_pManager = pManager;
+	}
+
+	public void SetOpponentManager(OpponentManager pManager)
+	{
+		_oManager = pManager;
 	}
 	
 }

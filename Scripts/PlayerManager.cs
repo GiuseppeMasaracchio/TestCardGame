@@ -3,20 +3,20 @@ using System;
 
 public partial class PlayerManager : Node
 {
-	public static PlayerManager Instance;
+	//public static PlayerManager Instance;
 	
 	private Deck _playerDeck;
 	private Deck _playerSacrificesDeck;
 	private Deck _playerRemovedDeck;
 	private Deck _playerFusionsDeck;
 	private TestHand _playerHand;
-	private CreatureSlot[] _playerSlots = new CreatureSlot[5];
+	public CreatureSlot[] _playerSlots = new CreatureSlot[5];
 	
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		Instance = this;
+		//Instance = this;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
