@@ -15,6 +15,8 @@ public partial class GameManager : Node
 
 
 	private bool isPlayerTurn = true;
+	private Button _endTurnButton;
+	private Healthbar _healthbar;
 	
 	private Card _currentSelectedCard;
 	private CreatureSlot _currentSelectedSlot;
@@ -23,6 +25,9 @@ public partial class GameManager : Node
 	public override void _Ready()
 	{
 		Instance = this;
+		
+		_endTurnButton = GetNode<Button>("EndTurnButton");
+		_endTurnButton.Pressed += EndTurn;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -49,6 +54,7 @@ public partial class GameManager : Node
 		{
 			_currentSelectedCard.SetGlobalPosition(_currentSelectedSlot.GlobalPosition);
 			_currentSelectedCard.state = cardState.canBeActivated;
+			PlayerManager.Instance._playerHand.RemoveCard(_currentSelectedCard);
 		}
 		if(_currentSelectedSlot == null)
 		{
@@ -90,5 +96,52 @@ public partial class GameManager : Node
 	{
 		return _currentSelectedCard;
 	}
+
 	
+	//Turn Methods
+	
+	
+	public void EndTurn()
+	{
+		if (isPlayerTurn) PlayerAttacks();
+		else OpponentAttacks();
+		
+		isPlayerTurn = !isPlayerTurn;
+	}
+
+	private void PlayerAttacks()
+	{
+		for (int i = 0; i < 9; i++)
+		{
+			if (OpponentManager.Instance._opponentSlots[i].cardStats.Y == 0) //Go Face
+				_healthbar.ChangeHp((int)PlayerManager.Instance._playerSlots[i].cardStats.X);
+			
+			
+			
+			if (OpponentManager.Instance._opponentSlots[i].cardStats.Y -
+			    PlayerManager.Instance._playerSlots[i].cardStats.X < 0)
+				OpponentManager.Instance._opponentSlots[i].cardStats.Y = 0f;
+			else 
+				OpponentManager.Instance._opponentSlots[i].cardStats.Y -= PlayerManager.Instance._playerSlots[i].cardStats.X;
+				
+			OpponentManager.Instance._opponentSlots[i].RefreshStats();
+		}
+	}
+
+	private void OpponentAttacks()
+	{
+		for (int i = 0; i < 9; i++)
+		{
+			if(PlayerManager.Instance._playerSlots[i].cardStats.Y == 0) //Go face
+				_healthbar.ChangeHp(-(int)OpponentManager.Instance._opponentSlots[i].cardStats.X);
+			
+			if(PlayerManager.Instance._playerSlots[i].cardStats.Y - 
+			   OpponentManager.Instance._opponentSlots[i].cardStats.X < 0)
+				PlayerManager.Instance._playerSlots[i].cardStats.Y = 0f;
+			else
+				PlayerManager.Instance._playerSlots[i].cardStats.Y -= PlayerManager.Instance._playerSlots[i].cardStats.X;
+			
+			PlayerManager.Instance._playerSlots[i].RefreshStats();
+		}
+	}
 }

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnxhx8tut1b2a"]
 
 [ext_resource type="Texture2D" uid="uid://bwiffrvrmhoma" path="res://Sprites/WhiteSprite.png" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://b8dlg1u8588d" path="res://Scenes/health_bar.tscn" id="1_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cpvcg442occor" path="res://Scenes/test_hand.tscn" id="2_wowpa"]
 [ext_resource type="PackedScene" uid="uid://be6lfbaq7lh8s" path="res://Scenes/deck.tscn" id="3_i6g32"]
 [ext_resource type="PackedScene" uid="uid://cjjgptpkf08y7" path="res://Scenes/creature_slot.tscn" id="4_wowpa"]
@@ -8,7 +9,22 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qxrlw"]
 load_path = "res://.godot/imported/WhiteSprite.png-fbf3dcbd69dcaaef19e5ecfa1266939a.ctex"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wowpa"]
+bg_color = Color(0.26426068, 0.7882698, 0.9855314, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6g32"]
+bg_color = Color(0.06758815, 0.62956023, 0.8124477, 1)
+corner_radius_top_left = 8
+corner_radius_bottom_right = 8
+
 [node name="Game" type="AspectRatioContainer" unique_id=479943670]
+
+[node name="TurnTimer" type="Timer" parent="." unique_id=1740474693]
+wait_time = 12.0
 
 [node name="Board" type="Control" parent="." unique_id=1092616097]
 layout_mode = 2
@@ -18,11 +34,27 @@ position = Vector2(960, 540)
 scale = Vector2(18, 8)
 texture = SubResource("CompressedTexture2D_qxrlw")
 
-[node name="HealthBars" type="Sprite2D" parent="Board" unique_id=2063333549]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(960, 540)
-scale = Vector2(13, 0.5)
-texture = ExtResource("1_ebmjs")
+[node name="Healthbar" parent="Board" unique_id=1292368310 instance=ExtResource("1_wowpa")]
+layout_mode = 1
+offset_left = 468.95
+offset_top = 540.0
+offset_right = 468.95
+offset_bottom = 540.0
+scale = Vector2(0.55, 0.55)
+
+[node name="EndTurnButton" type="Button" parent="Board" unique_id=643369286]
+layout_mode = 0
+offset_left = 911.0
+offset_top = 491.0
+offset_right = 1011.0
+offset_bottom = 591.0
+theme_override_colors/font_color = Color(0.8745098, 0, 0.8745098, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_wowpa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i6g32")
+text = "End Turn"
+icon_alignment = 1
+expand_icon = true
 
 [node name="PlayingMat" type="Control" parent="Board" unique_id=10348708]
 anchors_preset = 0
@@ -164,5 +196,3 @@ offset_left = 1757.0
 offset_top = 382.0
 offset_right = 1797.0
 offset_bottom = 422.0
-
-[node name="ScreenConstraints" type="Node2D" parent="." unique_id=416724956]

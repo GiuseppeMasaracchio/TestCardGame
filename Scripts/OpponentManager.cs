@@ -9,8 +9,8 @@ public partial class OpponentManager : Node
 	private Deck _opponentSacrificesDeck;
 	private Deck _opponentRemovedDeck;
 	private Deck _opponentFusionsDeck;
-	private TestHand _opponentHand;
-	private CreatureSlot[] _opponentSlots = new CreatureSlot[5];
+	public TestHand _opponentHand;
+	public CreatureSlot[] _opponentSlots = new CreatureSlot[5];
 
 	
 	// Called when the node enters the scene tree for the first time.

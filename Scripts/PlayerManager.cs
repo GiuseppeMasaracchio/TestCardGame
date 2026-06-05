@@ -9,8 +9,8 @@ public partial class PlayerManager : Node
 	private Deck _playerSacrificesDeck;
 	private Deck _playerRemovedDeck;
 	private Deck _playerFusionsDeck;
-	private TestHand _playerHand;
-	private CreatureSlot[] _playerSlots = new CreatureSlot[5];
+	public TestHand _playerHand;
+	public CreatureSlot[] _playerSlots = new CreatureSlot[5];
 	
 	
 	// Called when the node enters the scene tree for the first time.
