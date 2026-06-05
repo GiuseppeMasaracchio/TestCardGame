@@ -8,9 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://71u47snclk87" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Death.png" id="4_bnspj"]
 [ext_resource type="Texture2D" uid="uid://c4kbhtaksrldr" path="res://Sprites/AnimatedSprites/EVil Wizard 2/Idle.png" id="4_e6po8"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8id"]
-size = Vector2(100, 100)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_bnspj"]
 atlas = ExtResource("3_eumee")
 region = Rect2(0, 0, 250, 250)
@@ -190,16 +187,15 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8id"]
+size = Vector2(93.84615, 96.666664)
+
 [node name="Card" type="Area2D" unique_id=274835672 node_paths=PackedStringArray("_background", "_layout")]
 script = ExtResource("1_wf8id")
 _background = NodePath("Background")
 _cardBack = ExtResource("2_xnv4g")
 _cardFront = ExtResource("1_0qqmn")
 _layout = NodePath("CardLayout")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065445279]
-scale = Vector2(1.3, 1.8)
-shape = SubResource("RectangleShape2D_wf8id")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1904960976]
 modulate = Color(0.003921569, 0, 1, 1)
@@ -284,3 +280,7 @@ offset_left = -40.0
 offset_top = 20.0
 offset_right = 40.0
 offset_bottom = 90.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065445279]
+scale = Vector2(1.3, 1.8)
+shape = SubResource("RectangleShape2D_wf8id")

@@ -16,6 +16,7 @@ public partial class TestHand : Area2D
 	private void ResizeHand()
 	{
 		float posX;
+		Vector2 cardPos = new  Vector2(0,  GlobalPosition.Y);
 		int sign = 1;
 		int count = 0;
 		for (int i = 0; i < hand.Count; i++)
@@ -28,7 +29,9 @@ public partial class TestHand : Area2D
 			if (i % 2 == 0) sign = -1;
 			
 			posX = GlobalPosition.X + (count * offset * sign);
-			hand[i].SetGlobalPosition(new Vector2(posX, GlobalPosition.Y));
+			cardPos.X = posX;
+			hand[i].SetGlobalPosition(cardPos);
+			hand[i].SetReturnPosition(cardPos);
 		}
 		if (hand.Count > 0 && hand.Count % 2 != 0) GlobalPosition += Vector2.Left * 25;
 		GD.Print(hand.Count);
@@ -38,6 +41,12 @@ public partial class TestHand : Area2D
 		//card.Owner = this;
 		card.ShowFront();
 		hand.Add(card);
+		ResizeHand();
+	}
+
+	public void RemoveCard(Card card)
+	{
+		hand.Remove(card);
 		ResizeHand();
 	}
 }
