@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://chqvs1gthvght"]
+
+[ext_resource type="Texture2D" uid="uid://cd3yjpwv6g6ds" path="res://Sprites/Circonferenze/1-5/ArcoDiCirconferenza1-5.png" id="1_bdjsf"]
+[ext_resource type="Script" uid="uid://b0xq53u05k66t" path="res://Scripts/ManaBar.cs" id="1_x2f25"]
+
+[node name="ManaBar" type="Control" unique_id=1815266121 node_paths=PackedStringArray("_label", "_bars")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x2f25")
+_label = NodePath("Label")
+_bars = [null, null, null, null, NodePath("BarsContainer/Sprite2D"), NodePath("BarsContainer/Sprite2D2"), NodePath("BarsContainer/Sprite2D3"), NodePath("BarsContainer/Sprite2D4"), NodePath("BarsContainer/Sprite2D5")]
+
+[node name="Label" type="Label" parent="." unique_id=1141373942]
+layout_mode = 0
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 400.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 350
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarsContainer" type="Control" parent="." unique_id=1009807385]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="BarsContainer" unique_id=1309268584]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bdjsf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="BarsContainer" unique_id=419518522]
+rotation = 1.2566371
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bdjsf")
+
+[node name="Sprite2D3" type="Sprite2D" parent="BarsContainer" unique_id=980310571]
+rotation = 2.5132742
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bdjsf")
+
+[node name="Sprite2D4" type="Sprite2D" parent="BarsContainer" unique_id=890489566]
+rotation = -2.513274
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bdjsf")
+
+[node name="Sprite2D5" type="Sprite2D" parent="BarsContainer" unique_id=951801803]
+rotation = -1.2740904
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_bdjsf")
