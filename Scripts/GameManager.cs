@@ -15,8 +15,10 @@ public partial class GameManager : Node
 
 
 	private bool isPlayerTurn = true;
+	
 	private Button _endTurnButton;
 	private Healthbar _healthbar;
+	private TurnTimer _turnTimer;
 	
 	private Card _currentSelectedCard;
 	private CreatureSlot _currentSelectedSlot;
@@ -25,9 +27,6 @@ public partial class GameManager : Node
 	public override void _Ready()
 	{
 		Instance = this;
-		
-		_endTurnButton = GetNode<Button>("EndTurnButton");
-		_endTurnButton.Pressed += EndTurn;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -46,6 +45,7 @@ public partial class GameManager : Node
 		}
 	}
 
+	
 	private void DropCard()
 	{
 		if (_currentSelectedCard == null) return;
@@ -81,6 +81,8 @@ public partial class GameManager : Node
 	/* Cards Methods */
 	public void SelectCard(Card c)
 	{
+		if (c.state != cardState.canBeSelected) return;
+		
 		if (_currentSelectedCard != null ||_currentSelectedCard == c ) return;
 		_currentSelectedCard = c;
 	}
@@ -97,16 +99,33 @@ public partial class GameManager : Node
 		return _currentSelectedCard;
 	}
 
+
+	//Board Methods
+	public void SetHealthbar(Healthbar healthbar)
+	{
+		_healthbar = healthbar;
+	}
+	
+	public void SetTurnTimer(TurnTimer timer)
+	{
+		_turnTimer = timer;
+	}
+
 	
 	//Turn Methods
-	
-	
 	public void EndTurn()
 	{
 		if (isPlayerTurn) PlayerAttacks();
 		else OpponentAttacks();
 		
 		isPlayerTurn = !isPlayerTurn;
+
+		_turnTimer.ResetTimer();
+	}
+
+	public bool GetTurn()
+	{
+		return isPlayerTurn;
 	}
 
 	private void PlayerAttacks()
@@ -142,6 +161,16 @@ public partial class GameManager : Node
 				PlayerManager.Instance._playerSlots[i].cardStats.Y -= PlayerManager.Instance._playerSlots[i].cardStats.X;
 			
 			PlayerManager.Instance._playerSlots[i].RefreshStats();
+		}
+	}
+
+	public void HasPlayerWon(bool b)
+	{
+		_turnTimer.StopTimer();
+		
+		if (b)
+		{
+			
 		}
 	}
 }

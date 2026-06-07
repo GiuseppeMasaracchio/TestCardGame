@@ -11,6 +11,7 @@ public partial class Healthbar : Control
     public override void _Ready()
     {
         InitBars();
+        GameManager.Instance.SetHealthbar(this);
     }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -44,6 +45,6 @@ public partial class Healthbar : Control
         for (; start <= end; start++)
             _bars[start].Modulate = temp;
         idx += dmg;
-        //if (idx == 0 || idx == _bars.Length - 1) GameOver(); 
+        GameManager.Instance.HasPlayerWon((idx == 9)); 
     }
 }

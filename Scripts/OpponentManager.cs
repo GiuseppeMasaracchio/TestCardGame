@@ -38,7 +38,11 @@ public partial class OpponentManager : Node
 	{
 		_opponentFusionsDeck = deck;
 	}
-	
+
+	public void SetOpponentRemovedDeck(Deck deck)
+	{
+		_opponentRemovedDeck = deck;
+	}
 	public void SetOpponentHand(TestHand hand)
 	{
 		_opponentHand = hand;

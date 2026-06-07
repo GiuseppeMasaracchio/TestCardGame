@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bwiffrvrmhoma" path="res://Sprites/WhiteSprite.png" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://b8dlg1u8588d" path="res://Scenes/health_bar.tscn" id="1_wowpa"]
 [ext_resource type="PackedScene" uid="uid://cpvcg442occor" path="res://Scenes/test_hand.tscn" id="2_wowpa"]
+[ext_resource type="PackedScene" uid="uid://chqvs1gthvght" path="res://Scenes/mana_bar.tscn" id="3_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://be6lfbaq7lh8s" path="res://Scenes/deck.tscn" id="3_i6g32"]
 [ext_resource type="PackedScene" uid="uid://cjjgptpkf08y7" path="res://Scenes/creature_slot.tscn" id="4_wowpa"]
 
@@ -22,9 +23,6 @@ corner_radius_top_left = 8
 corner_radius_bottom_right = 8
 
 [node name="Game" type="AspectRatioContainer" unique_id=479943670]
-
-[node name="TurnTimer" type="Timer" parent="." unique_id=1740474693]
-wait_time = 12.0
 
 [node name="Board" type="Control" parent="." unique_id=1092616097]
 layout_mode = 2
@@ -67,6 +65,15 @@ offset_bottom = 40.0
 [node name="TestHand" parent="Board/PlayingMat/PlayerSide" unique_id=357579659 groups=["Player"] instance=ExtResource("2_wowpa")]
 visible = false
 position = Vector2(960, 944)
+
+[node name="ManaBar" parent="Board/PlayingMat/PlayerSide" unique_id=1815266121 instance=ExtResource("3_1l0tm")]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 1
+offset_left = 147.0
+offset_top = 692.0
+offset_right = 147.0
+offset_bottom = 692.0
+scale = Vector2(0.15, 0.15)
 
 [node name="Decks" type="Control" parent="Board/PlayingMat/PlayerSide" unique_id=1999244149 groups=["Player"]]
 anchors_preset = 0
@@ -126,17 +133,19 @@ id = 3
 position = Vector2(1284, 693)
 id = 4
 
-[node name="ManaBarPlaceholder" type="Panel" parent="Board/PlayingMat/PlayerSide" unique_id=2125896362 groups=["Player"]]
-layout_mode = 0
-offset_left = 113.0
-offset_top = 662.0
-offset_right = 153.0
-offset_bottom = 702.0
-
 [node name="OpponentSide" type="Control" parent="Board/PlayingMat" unique_id=1629206036 groups=["Opponent"]]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="ManaBar" parent="Board/PlayingMat/OpponentSide" unique_id=1281935619 instance=ExtResource("3_1l0tm")]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 1
+offset_left = 1782.0001
+offset_top = 385.00003
+offset_right = 1782.0001
+offset_bottom = 385.00003
+scale = Vector2(0.15, 0.15)
 
 [node name="Decks" type="Control" parent="Board/PlayingMat/OpponentSide" unique_id=1087925129 groups=["Opponent"]]
 anchors_preset = 0
@@ -189,10 +198,3 @@ id = 3
 [node name="CreatureSlot5" parent="Board/PlayingMat/OpponentSide/Slots" unique_id=799046904 groups=["Opponent"] instance=ExtResource("4_wowpa")]
 position = Vector2(1284, 388)
 id = 4
-
-[node name="ManaBarPlaceholder" type="Panel" parent="Board/PlayingMat/OpponentSide" unique_id=719272958 groups=["Opponent"]]
-layout_mode = 0
-offset_left = 1757.0
-offset_top = 382.0
-offset_right = 1797.0
-offset_bottom = 422.0

@@ -32,6 +32,11 @@ public partial class PlayerManager : Node
 	{
 		_playerSacrificesDeck = deck;
 	}
+
+	public void SetPlayerRemovedDeck(Deck deck)
+	{
+		_playerRemovedDeck = deck;
+	}
 	
 	public void SetPlayerFusionsDeck(Deck deck)
 	{

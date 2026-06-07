@@ -11,21 +11,30 @@ public partial class Deck : Area2D
 	public Godot.Collections.Array<Card> deck = new();
 	[Export] private PackedScene cardScene;
 	[Export] private TestHand _hand;
+	private string parentGroup;
+	private bool hasDrawn = false;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		if(isCreatureDeck)
+		parentGroup = GetParent().GetGroups()[0];
+		InitDeck();
+	}
+
+	private void InitDeck()
+	{
+		if (parentGroup == "Player")
 		{
-			InitCreaturesDeck();
-			if(GetParent().IsInGroup("Player")) PlayerManager.Instance.SetPlayerDeck(this);
-			if(GetParent().IsInGroup("Opponent")) OpponentManager.Instance.SetOpponentDeck(this);
+			if(isCreatureDeck) PlayerManager.Instance.SetPlayerDeck(this);
+			if(isSacrificesDeck) PlayerManager.Instance.SetPlayerSacrificesDeck(this);
+			if(isRemovedDeck) PlayerManager.Instance.SetPlayerRemovedDeck(this);
 		}
-		if (isSacrificesDeck)
+
+		if (parentGroup == "Opponent")
 		{
-			InitSacrificesDeck();
-			if(GetParent().IsInGroup("Player")) PlayerManager.Instance.SetPlayerSacrificesDeck(this);
-			if(GetParent().IsInGroup("Opponent")) OpponentManager.Instance.SetOpponentSacrificesDeck(this);
+			if(isCreatureDeck) OpponentManager.Instance.SetOpponentDeck(this);
+			if(isSacrificesDeck) OpponentManager.Instance.SetOpponentSacrificesDeck(this);
+			if(isRemovedDeck) OpponentManager.Instance.SetOpponentRemovedDeck(this);
 		}
 	}
 
@@ -37,23 +46,28 @@ public partial class Deck : Area2D
 	public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIndx)
 	{
 		if (@event is not InputEventMouseButton mb) return;
+
+		if (hasDrawn) return;
+		
 		if (mb.Pressed && mb.ButtonIndex == MouseButton.Left)
 		{
-			if (isCreatureDeck)
+			if (parentGroup == "Player")
 			{
-				if(GetParent().IsInGroup("Player")) PlayerManager.Instance.DrawFromPlayersCreaturesDeck();
-				if(GetParent().IsInGroup("Opponent")) OpponentManager.Instance.DrawFromOpponentsCreaturesDeck();
+				if(isCreatureDeck) PlayerManager.Instance.DrawFromPlayersCreaturesDeck();
+				if(isSacrificesDeck) PlayerManager.Instance.DrawFromPlayersSacrificesDeck();
 			}
 
-			if (isSacrificesDeck)
+			if (parentGroup == "Opponent")
 			{
-				if(GetParent().IsInGroup("Player")) PlayerManager.Instance.DrawFromPlayersSacrificesDeck();
-				if(GetParent().IsInGroup("Opponent")) OpponentManager.Instance.DrawFromOpponentsSacrificesDeck();
+				if(isCreatureDeck) OpponentManager.Instance.DrawFromOpponentsCreaturesDeck();
+				if(isSacrificesDeck) OpponentManager.Instance.DrawFromOpponentsSacrificesDeck();
 			}
+
+			hasDrawn = true;
 		}
 	}
 
-	
+
 	//to do inserire carte diverse
 	private void InitCreaturesDeck()
 	{
@@ -97,5 +111,15 @@ public partial class Deck : Area2D
 		Card first = deck[0];
 		deck.RemoveAt(0);
 		return first;
+	}
+
+	public void AddCardToDeck(Card card)
+	{
+		deck.Add(card);
+	}
+
+	public void PermitDraw()
+	{
+		hasDrawn = false;
 	}
 }

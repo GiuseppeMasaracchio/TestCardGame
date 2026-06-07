@@ -188,14 +188,15 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf8id"]
-size = Vector2(93.84615, 96.666664)
+size = Vector2(100, 100)
 
-[node name="Card" type="Area2D" unique_id=274835672 node_paths=PackedStringArray("_background", "_layout")]
+[node name="Card" type="Area2D" unique_id=274835672 node_paths=PackedStringArray("_background", "_layout", "_cs")]
 script = ExtResource("1_wf8id")
 _background = NodePath("Background")
 _cardBack = ExtResource("2_xnv4g")
 _cardFront = ExtResource("1_0qqmn")
 _layout = NodePath("CardLayout")
+_cs = NodePath("CollisionShape2D")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1904960976]
 modulate = Color(0.003921569, 0, 1, 1)

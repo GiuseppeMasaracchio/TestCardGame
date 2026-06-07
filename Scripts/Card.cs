@@ -6,10 +6,12 @@ public partial class Card : Area2D
 	[Export] public Sprite2D _background;
 	[Export] private Texture2D _cardBack, _cardFront;
 	[Export] public CardLayout _layout;
+	[Export]private CollisionShape2D _cs;
 	
 	
 	[Export] public GameManager.cardState state;
 	private Vector2 returnPosition;
+
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -17,7 +19,6 @@ public partial class Card : Area2D
 		MouseEntered += OnMouseEntered;
 		MouseExited += () => { SetScale(Vector2.One); };
 	}
-
 
 	public override void _InputEvent(Viewport viewport, InputEvent @event, int shapeIdx)
 	{
@@ -43,7 +44,7 @@ public partial class Card : Area2D
 	{
 		GlobalPosition = GetGlobalMousePosition();
 		SetScale(Vector2.One);
-		GlobalRotation = 0;
+		_cs.SetScale(_cs.Scale / 2f);		
 
 		ZAsRelative = false;
 		ZIndex = 10;
@@ -57,6 +58,7 @@ public partial class Card : Area2D
 	public void ReturnToPosition()
 	{
 		SetScale(Vector2.One);
+		_cs.SetScale(_cs.Scale * 2f);
 		GlobalPosition = returnPosition;
 		
 		ZAsRelative = true;
